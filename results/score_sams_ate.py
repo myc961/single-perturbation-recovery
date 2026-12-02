@@ -25,6 +25,7 @@ ROLES = {
     **dict.fromkeys(FOLLOWUP, "followup_fit"),
     **dict.fromkeys(REFERENCES, "reused_reference"),
     **dict.fromkeys(("TrainMean", "PartnerSubtraction", "ObservedFewMean"), "followup_baseline"),
+    **dict.fromkeys(("Zero", "TripleMinusPair", "TripleCorrection"), "additional_baseline"),
 }
 PAIRS = [
     (budget, method)
@@ -40,8 +41,7 @@ FIELDS = (
 
 def evaluation_rows():
     rows = read_table(RESULTS / "reevaluation.tsv")
-    baselines = read_table(RESULTS / "baselines.tsv")
-    rows.extend(r for r in baselines if r["run_role"] == "followup_baseline")
+    rows.extend(read_table(RESULTS / "baselines.tsv"))
     groups = defaultdict(dict)
     for row in rows:
         target = (row["dataset"], row["target"])
@@ -50,7 +50,7 @@ def evaluation_rows():
             raise ValueError(f"{target} {pair}: unexpected role or duplicate evaluation")
         groups[target][pair] = row
     if set(groups) != TARGETS or any(set(group) != set(PAIRS) for group in groups.values()):
-        raise ValueError("Expected all 29 eligible budget/method pairs for each released target")
+        raise ValueError(f"Expected all {len(PAIRS)} eligible budget/method pairs for each released target")
     return groups
 
 

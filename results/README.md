@@ -12,7 +12,7 @@ This benchmark reuses frozen test predictions and the existing natural-log effec
 
 | Table | Records | Contents |
 | --- | ---: | --- |
-| [sams_ate_test.tsv](sams_ate_test.tsv) | 58 | Four ATE test metrics per dataset and budget for the ten follow-up models, two reference models, and applicable follow-up baselines. [Scoring code](score_sams_ate.py) |
+| [sams_ate_test.tsv](sams_ate_test.tsv) | 70 | Four ATE test metrics for ten follow-up models, two reference models and six baselines across two datasets. Each dataset has 17 zero-budget and 18 few10 rows. [Scoring code](score_sams_ate.py) |
 | [screening.tsv](screening.tsv) | 351 | Eligible evaluations from 40 of the 83 catalog entries. |
 | [reevaluation.tsv](reevaluation.tsv) | 120 | 100 follow-up fits from ten methods and 20 previously completed CODEX and GEARS references. The reference predictions also appear in screening. |
 | [baselines.tsv](baselines.tsv) | 55 | Six explicit training-data baselines. The follow-up comparison used 25 of these rows. |
@@ -50,7 +50,9 @@ In the summary table, `stage` names the source fold table. `scored_targets` is t
 | `TripleCorrection` | For each available pair, combine the differences (A+B minus B) and (A+C minus C), then subtract (A+B+C minus B+C). |
 | `Zero` | Zero predicted effect for every gene. |
 
-The first three baselines appear in the follow-up comparison. Effects use training controls matched by capture. When a capture lacks a complete subtraction path, the baseline uses estimates from training captures with a complete path.
+The four-metric table retains the archived roles. `TrainMean`, `PartnerSubtraction` and `ObservedFewMean` carry `followup_baseline`. `TripleMinusPair`, `TripleCorrection` and `Zero` carry `additional_baseline` and give the same predictions under both budgets. Both Pearson fields are empty for `Zero` because its predictions are constant. Both R² fields are defined.
+
+Effects use training controls matched by capture. When a capture lacks a complete subtraction path, the baseline uses estimates from training captures with a complete path.
 
 ## Reading the gene-level effects
 

@@ -1,0 +1,71 @@
+paper_id	method	upstream_url	revision
+n1	CODEX	https://github.com/sschrod/CODEX	0e5f8ff3b10d21b582cf91ea6cf5398fe8eeab99
+o29	CPA	https://github.com/facebookresearch/CPA	50e283a7a1b3d43470d8adc5e11d3be4c10a534c
+n3	Deep Sets	https://github.com/manzilzaheer/DeepSets	8b90fe08af08a5e3bb03b18e0ca162faa48ec4fd
+n2	Epistatic Net	https://github.com/amirmohan/epistatic-net	4af08370e814ba74d074aa2deccae3435be9187e
+n11	GAMI-Net	https://github.com/ZebinYang/gaminet	946e3982896785f7ae4dddc61f406ae65d87c7b3
+o28	GEARS	https://github.com/snap-stanford/GEARS	f374e43e197b295016d80395d7a54ddb81cc6769
+n13	Janossy Pooling	https://github.com/PurdueMINDS/JanossyPooling	58e398d492be96c231a3f8c6684b519302c5c3d6
+n10	MAVE-NN	https://github.com/jbkinney/mavenn	95b5ff4913b961ac172fbc23c22be986f9f671d7
+n9	MoCHI	https://github.com/lehner-lab/MoCHI	ad6c1e152799b5c323c80dcac99872fe4d4fbb16
+n14	NAM	https://github.com/agarwl/neural_additive_models	2fb2346f0c15a97d1de91d53e933831e1a9667b4
+n14	NAM	https://github.com/google-research/google-research	64170b92c64837f51cec8bae8ac48bf6da8e6b54
+n12	Set Transformer	https://github.com/juho-lee/set_transformer	73432c640ac78140496d6738416c54d32c686d65
+n25	SIN	https://github.com/JeanKaddour/SIN	1271a9a1b41fa253b93167d13de38a006f8b2d86
+o11	biolord	https://github.com/nitzanlab/biolord	
+o8	CellCap	https://github.com/broadinstitute/CellCap	052366711ca39bc1521ff6f1a2ce15ac22abf4e2
+n17	contrastiveVI	https://docs.scvi-tools.org/en/latest/user_guide/models/contrastivevi.html	
+o9	CRADLE-VAE	https://github.com/dmis-lab/CRADLE-VAE	e269dde72944d89e999da57d7a33666fd522bbfa
+o25	GPO-VAE	https://github.com/dmis-lab/GPO-VAE	4e7c3adbd59e97e98fa9145f0e452e264f52fa2d
+n23	InDyVAE	https://github.com/yuqi0373-rgb/InDyVAE	ee8b78e9e49a722f45cf997da5c45078a6381d9d
+n32	iVAE	https://github.com/ilkhem/iVAE	cf6ff689f8ea957d70c54639132e3a875903a257
+n20	MrVI	https://docs.scvi-tools.org/en/latest/api/reference/scvi.external.MRVI.html	
+o27	PerturbedVAE	https://github.com/week3ndzZ/PerturbedVAE	12cf29f4410464c15c142c245b171eed2cca4971
+o26	SAMS-VAE	https://github.com/insitro/sams-vae	10d781c9595b38e434f00b5670c1deb15ffaf632
+o13	scCausalVI	https://sccausalvi.readthedocs.io/en/latest/tutorial/scCausalVI-ifnb.html	
+n7	SCCVAE	https://github.com/uhlerlab/sccvae	3fe62d4e8b17e36197888421ed443cab0633fe46
+o12	scDisInFact	https://github.com/ZhangLabGT/scDisInFact	9466ecf257d923f879cb39712c530d24826d88bc
+n15	scDRP	https://github.com/sjl-sjtu/scDRP	d9863edc1ea2e4580202c07afab4c9c8dcf893ab
+o10	sVAE+	https://github.com/Genentech/sVAE	48685f6ded5432b01e951fef569f1fc535f5fd7b
+o1	FR-Perturb	https://github.com/douglasyao/FR-Perturb	24e653b6a5c050ab17f3600ebaf222bef32e2d25
+o31	GPerturb	https://github.com/hwxing3259/GPerturb	05d5a431413ff9dc443c82b994b571ecc563426d
+o6	GSFA	https://github.com/xinhe-lab/GSFA	8e7cf03fdeeb008ef7dec7b6bc6407642d14376e
+o14	LEMUR	https://bioconductor.org/packages/lemur	1.12.0
+o14	LEMUR	https://github.com/const-ae/lemur	086bf8b84284127db477e5456ca469621dc290ba
+o4	MIMOSCA	https://github.com/asncd/MIMOSCA	8966411848c75e935abd5b86e77f6bb00acea2b4
+o7	PACMON	https://github.com/MLO-lab/PACMON	b169d23cf777ea5ea9377357cf995b25fe6893fe
+o7	PACMON	https://github.com/MLO-lab/pacmon	
+o33	PerturbMatch	https://github.com/Genentech/perturbmatch	dd97d287253c84a2d35f326462e36e0b498ee059
+o5	scMAGeCK-LR	https://github.com/weili-lab/scMAGeCK	e24aa0f3c9734c26ffbc200107adf0e199b26208
+n4	PerturBench	https://github.com/altoslabs/perturbench	c84038bc1ea409aa54f3832cfa6f34f5059adf0c
+o40	CellFlow	https://github.com/theislab/CellFlow	446ed6073c60ac2e8db13c4ea096a43cdec288b2
+o34	CellOT	https://github.com/bunnech/cellot	522d2b953da8ad244fcf36f64521487fdf763788
+o15	CINEMA-OT	https://github.com/vandijklab/CINEMA-OT	949bc3f587285a5c7ed92c6d3fd345b42a9f791c
+o42	PerturbDiff	https://github.com/DeepGraphLearning/PerturbDiff	31be89cb8cce5dddef0782bac29d5c748ce55931
+o20	PerturbNet	https://github.com/welch-lab/PerturbNet	
+o17	sc2Flow	https://github.com/hanwenlv-cmd/sc2Flow	61e85dc49026d5e862c1211a47cb3c64bf1be18e
+o18	scBalFlow	https://github.com/hanwenlv-cmd/scBalFlow	
+o16	scDFM	https://github.com/AI4Science-WestlakeU/scDFM	8de47e7d3d443939f93f768f7902c66e0e82eda2
+o48	scGen	https://github.com/theislab/scgen	d79e1f04233c30f9a4eb5b8d57718127909807d7
+n16	scLDM	https://github.com/samrogers1233/scLDM	5ae3d4ae2713e0bb177396385b0316d9a22036ac
+o39	scPRAM	https://github.com/jiang-q19/scPRAM	3f490343d9703ba4b7223ec088b0b5a24338255e
+n19	scPreGAN	https://github.com/JaneJiayiDong/scPreGAN	a7cf73f637b3abd33cc8fb9b21468e58a15ce130
+o41	Squidiff	https://github.com/siyuh/squidiff	
+n18	trVAE	https://github.com/theislab/trvae	6fd87fcd1fc47a6b93579dcb7caac0d1e85ed10e
+o43	W1OT	https://github.com/poseidonchan/w1ot	4598d6c51636d1e1a9d04dab0aff2006ceac44ac
+o22	AttentionPert	https://github.com/BaiDing1234/AttentionPert	
+o23	chemCPA	https://github.com/theislab/chemCPA	
+o45	Geneformer	https://github.com/ctheodoris/Geneformer	
+n21	MORPH	https://github.com/uhlerlab/MORPH	445fcf9557c16334f179a314e021e46a13c45dee
+o19	PertAdapt	https://github.com/BaiDing1234/PertAdapt	63882d609e4dc4fb81c9663356857facc1204f7b
+n24	PRESAGE	https://github.com/Genentech/PRESAGE	2c7b231c60cf110c4aab0acf8ecd2c2b3268fffb
+o37	PRIM	https://github.com/fxh1001/GPR	5cc92aa06f9500bce9663a88aaeefba887e17ffb
+o46	scFoundation	https://github.com/biomap-research/scFoundation	
+o44	scGPT	https://github.com/bowang-lab/scGPT	
+o30	scLAMBDA	https://github.com/gefeiwang/scLAMBDA	
+o36	Scouter	https://github.com/PancakeZoy/scouter	fe2a73bdda02c9ec639bd55dabe758da2f7ff335
+o35	TxPert	https://github.com/valence-labs/TxPert	08d82eea86746b044cf7531f4ec8c5f60e1cb73f
+o47	CellOracle	https://github.com/morris-lab/CellOracle	7948870a3b70f7d228e54734e1fa9ed3291fc23b
+o32	LCD	https://github.com/larslorch/lcd-clipr	3f15f14c9d32cc4af1fc0bb61af5f51d63e7f7a8
+n26	PDGrapher	https://github.com/mims-harvard/PDGrapher	41285f90b3233a8f84376bb7c2f36c84072e4973
+n8	PerturbODE	https://github.com/daklab/PerturbODE	469f12cd2f3a97d85b9e9e987ff42b383fbd1b47

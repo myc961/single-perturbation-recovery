@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "path": "data/sources.json",
+    "sha256": "76f006c3a940d58aac6474a04937073647c3bab74f34a6aaccf49b913084536c"
+  },
+  "folds": {
+    "GSE90063_Stat3": {
+      "dataset": "GSE90063",
+      "target": "Stat3",
+      "counts": {
+        "source_cells": 7543,
+        "hidden_all": 1174,
+        "test": 355,
+        "pool": 819,
+        "added": 78,
+        "train_zero": 4435,
+        "train_few": 4513,
+        "val": 929,
+        "batch_count": 7,
+        "genes": 2000,
+        "other_test": 1005
+      },
+      "splits": {
+        "path": "protocol/splits/GSE90063_Stat3.tsv.gz",
+        "sha256": "39800969e066edb98aa22e69023c5012ce335b7462880d54a36814a61ae2e2a0"
+      },
+      "panel": {
+        "path": "protocol/panels/GSE90063_Stat3.tsv",
+        "sha256": "8990d34f6b78c74e7af8e8a5b911e6fc88c1988bc6380f2c3277b3bd27ac2a1e"
+      },
+      "archived_sha256": {
+        "frozen_rows_npz": "820f6f0c4b6f067ccd31316e532e72c97ecdf4d77ee2582749b2c0151b6107bb",
+        "upstream_preparation_receipt": "9d6f6d514e39d996e40c892b997fbb756af6ff7ec99db0a8decde9552fc93b55",
+        "cohort_metadata": "cca13d443a1ca70dd7e2390f0323c73676e0736e3091a6f10098e5a69aa3e713",
+        "gene_metadata": "33caf534ff5b8d2bb821e106ddfd51f78de7c0ec416f3dda9e7aeb711e470f36"
+      }
+    },
+    "GSE211862_Ascl1": {
+      "dataset": "GSE211862",
+      "target": "Ascl1",
+      "counts": {
+        "source_cells": 7929,
+        "hidden_all": 575,
+        "test": 172,
+        "pool": 403,
+        "added": 40,
+        "train_zero": 5141,
+        "train_few": 5181,
+        "val": 1096,
+        "batch_count": 1,
+        "genes": 2000,
+        "other_test": 1117
+      },
+      "splits": {
+        "path": "protocol/splits/GSE211862_Ascl1.tsv.gz",
+        "sha256": "3012003e0552364ad980e4076bceed7be27fe7a0214af678c3dc94389e0a1975"
+      },
+      "panel": {
+        "path": "protocol/panels/GSE211862_Ascl1.tsv",
+        "sha256": "095ff80797678eec8471214704075cd0aee7424f1b948d97072d5dede1e085cb"
+      },
+      "archived_sha256": {
+        "frozen_rows_npz": "724721931f8a686d7d026e24fee5c5d08820d9444fdf02db7a16f76b4cf56a8e",
+        "upstream_preparation_receipt": "a148778b3df7792f584e6c92ad926d1ef167f68d4710686fbeb52c4d7c3858d8",
+        "cohort_metadata": "afcc7d3686482ff32e259e5cd8f188f80293b98b0e34edc325badfd8707fb05d",
+        "gene_metadata": "93cd53fad3319553d033efd23d7488be96eeb2accaafafc0f89aec1cd0787ec9"
+      }
+    },
+    "GSE211862_Hnf1a": {
+      "dataset": "GSE211862",
+      "target": "Hnf1a",
+      "counts": {
+        "source_cells": 7929,
+        "hidden_all": 504,
+        "test": 151,
+        "pool": 353,
+        "added": 35,
+        "train_zero": 5191,
+        "train_few": 5226,
+        "val": 1107,
+        "batch_count": 1,
+        "genes": 2000,
+        "other_test": 1127
+      },
+      "splits": {
+        "path": "protocol/splits/GSE211862_Hnf1a.tsv.gz",
+        "sha256": "9f6538742559b1eff1fa142088e03af2d98181fdab0cbc67aade90ede82056b5"
+      },
+      "panel": {
+        "path": "protocol/panels/GSE211862_Hnf1a.tsv",
+        "sha256": "5110a77434ac46f4d69826b4eb034ebded185d1427be1758bdb644946c0bc088"
+      },
+      "archived_sha256": {
+        "frozen_rows_npz": "93eff9133e98ac401520b607c8e863280379a4fc10473edb89afb57f5f74f246",
+        "upstream_preparation_receipt": "664e367a8739a6e13aa764a7fab6d4f2e85a1a6f3d3022a141eaee2b8c087c66",
+        "cohort_metadata": "0a8187ce7be314680f61f81f9f87775b4311353a455cf0da8ea438e58b24c43a",
+        "gene_metadata": "ce6f80043b497b0fb495020bb17c20ee80bd61160645b09af78d77a8b4141093"
+      }
+    },
+    "GSE211862_Myod1": {
+      "dataset": "GSE211862",
+      "target": "Myod1",
+      "counts": {
+        "source_cells": 7929,
+        "hidden_all": 472,
+        "test": 142,
+        "pool": 330,
+        "added": 33,
+        "train_zero": 5213,
+        "train_few": 5246,
+        "val": 1112,
+        "batch_count": 1,
+        "genes": 2000,
+        "other_test": 1132
+      },
+      "splits": {
+        "path": "protocol/splits/GSE211862_Myod1.tsv.gz",
+        "sha256": "711ad3f8a8ec2ff80e559dd75164a00737eca54cc80744e0921252ff44f896cf"
+      },
+      "panel": {
+        "path": "protocol/panels/GSE211862_Myod1.tsv",
+        "sha256": "6572e7f394f8be8a8d0f6c0c96facafb9e219892a84dbb0d90cacdbb45ab343f"
+      },
+      "archived_sha256": {
+        "frozen_rows_npz": "66e575dc9ef37641fcea15ab398fa05e36f4e149584738d3a47e219149d52d06",
+        "upstream_preparation_receipt": "a77f6ce36cfb3d28b69473918c430374bd7d6fe8fc6e40a3cbe0536a53d4af99",
+        "cohort_metadata": "d0ea9677f060a30ec3485cfa33e468a59c949fccc1bcc772b84671445cea8f4b",
+        "gene_metadata": "a2968295cdaeff236b0c98c11a3c0da3ea7c8ed3b72d6b01f0ebc822f04df2ae"
+      }
+    },
+    "GSE211862_Pou5f1": {
+      "dataset": "GSE211862",
+      "target": "Pou5f1",
+      "counts": {
+        "source_cells": 7929,
+        "hidden_all": 639,
+        "test": 192,
+        "pool": 447,
+        "added": 45,
+        "train_zero": 5096,
+        "train_few": 5141,
+        "val": 1087,
+        "batch_count": 1,
+        "genes": 2000,
+        "other_test": 1107
+      },
+      "splits": {
+        "path": "protocol/splits/GSE211862_Pou5f1.tsv.gz",
+        "sha256": "705d617a5064b35fe174fc5de4688ac1bd514cfe04d8874b4d2f743eed02303b"
+      },
+      "panel": {
+        "path": "protocol/panels/GSE211862_Pou5f1.tsv",
+        "sha256": "5b5f508b71d5f277d814353c8ad30e6f5956ae2cbae3cff69f135f26bcb6b223"
+      },
+      "archived_sha256": {
+        "frozen_rows_npz": "7e247c0e70e1bc96dbf435b40435aab56a3d2661f1b7ac64aea6ffa872206401",
+        "upstream_preparation_receipt": "0a98bd0d9e439f40fdcbb03d485de36113e6e0968a9093479d00d44b42e0d3ac",
+        "cohort_metadata": "62c6c52821f3b3b834decab100dd9355bef7565eee5c3180b32d930893691f32",
+        "gene_metadata": "8787f792f835d46317c0daec3e317326afcf0fa6e2b4824d9e83d30ff4ffd19f"
+      }
+    }
+  }
+}

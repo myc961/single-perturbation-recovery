@@ -1,0 +1,25 @@
+{
+  "dataset": "GSE90063",
+  "target": "Stat3",
+  "budget": "zero",
+  "evaluation_genes": 2000,
+  "target_train": 0,
+  "target_test": 355,
+  "scores": {
+    "CODEX": {
+      "pearson": 0.49669565582350556,
+      "rmse": 0.07095727922076533,
+      "r2": -0.641559893161801
+    },
+    "PartnerSubtraction": {
+      "pearson": 0.1526085066317103,
+      "rmse": 0.074809762364148,
+      "r2": -0.8246491704578778
+    },
+    "TrainMean": {
+      "pearson": 0.608518302872046,
+      "rmse": 0.052807706298195006,
+      "r2": 0.09080417608786373
+    }
+  }
+}

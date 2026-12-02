@@ -2,26 +2,38 @@
 
 Can a model estimate what a perturbation **A alone** does after observing cells treated with **A+B, A+C or A+B+C**, and their partner controls? This benchmark evaluates that question under two budgets: no measured A-only cells in training, and a small measured A-only training sample. [中文说明](README.zh-CN.md).
 
-## Main results for all ten methods
+## SAMS-VAE on the fixed test cells
 
-In the zero-measurement setting, training and validation use zero cells treated with the target alone. The first three metrics are for **GSE90063 (Stat3)**. The last three are for **GSE211862** and average each metric equally over Ascl1, Hnf1a, Myod1 and Pou5f1. The last two rows give training-data baselines. See the two dataset pages for both zero and few-measurement results at six decimals. [GSE90063](experiments/GSE90063.md) · [GSE211862](experiments/GSE211862.md)
+The average treatment effect (ATE) is the difference in mean expression between a target-only condition and its controls. The four scores follow SAMS-VAE. Top20 selects the 20 largest absolute observed effects per target and scores their signed values. Higher is better for each metric. [Original scoring code](https://github.com/insitro/sams-vae/blob/10d781c9595b38e434f00b5670c1deb15ffaf632/eval.py#L114-L131)
 
-| Method | Stat3 Pearson ↑ | RMSE ↓ | R² ↑ | Four-target mean Pearson ↑ | Mean RMSE ↓ | Mean R² ↑ |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| scLAMBDA | 0.6201 | 0.04746 | 0.2656 | 0.7031 | 0.10975 | 0.4716 |
-| PerturBench LatentAdditive | 0.5955 | 0.05678 | -0.0512 | 0.7357 | 0.09406 | 0.5267 |
-| Janossy Pooling | 0.5383 | 0.05251 | 0.1009 | 0.6827 | 0.11619 | 0.0374 |
-| Set Transformer | 0.5120 | 0.08614 | -1.4191 | 0.6967 | 0.15163 | -0.1018 |
-| CRADLE-VAE | 0.4972 | 0.05156 | 0.1331 | 0.6698 | 0.12955 | 0.3042 |
-| Scouter | 0.4888 | 0.07792 | -0.9793 | 0.4775 | 0.23418 | -1.2009 |
-| SAMS-VAE | 0.3621 | 0.05219 | 0.1120 | 0.5862 | 0.16186 | 0.2391 |
-| scDisInFact | 0.2745 | 0.06228 | -0.2646 | 0.6463 | 0.18429 | 0.1629 |
-| NAM | 0.1744 | 0.06417 | -0.3424 | 0.6009 | 0.13409 | 0.3869 |
-| CellCap | -0.0078 | 0.05582 | -0.0157 | 0.5886 | 0.14854 | 0.3150 |
-| Baseline · Training mean effect | 0.6085 | 0.05281 | 0.0908 | 0.3829 | 0.23769 | -2.4378 |
-| Baseline · Combination minus partner | 0.1526 | 0.07481 | -0.8246 | 0.5837 | 0.13163 | 0.3157 |
+| Dataset | Target-only training budget | ATE-Pearson ↑ | ATE-R² ↑ | Top20 Pearson ↑ | Top20 R² ↑ |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GSE90063 | Zero | 0.3621 | 0.1120 | 0.6373 | 0.1448 |
+| GSE90063 | Few (10%) | 0.3312 | 0.0866 | 0.5536 | 0.0963 |
+| GSE211862 | Zero | 0.7770 | 0.5294 | 0.9175 | 0.5010 |
+| GSE211862 | Few (10%) | 0.7621 | 0.5060 | 0.9122 | 0.4816 |
 
-Pearson measures whether the predicted and observed effects vary together across genes. Effect R² measures squared prediction error relative to assigning every gene the mean observed effect for that target. A negative R² means the model has greater squared error than that constant reference. The training mean effect baseline in the table supplies a separate, gene-specific prediction.
+Stat3 is scored on 2,000 genes. The four GSE211862 target folds share 1,949 genes. Their 7,796 paired effects are pooled for one score per metric (80 pairs for Top20). The benchmark retains its held-out single-target test cells, training controls and natural-log scale. The dataset pages retain RMSE and target-level averages as supplementary results. Test IWELBO was not recorded for these fixed test cells.
+
+## ATE-Pearson for all ten methods
+
+| Method | GSE90063 zero | GSE90063 few | GSE211862 zero | GSE211862 few |
+| --- | ---: | ---: | ---: | ---: |
+| **SAMS-VAE** | 0.3621 | 0.3312 | 0.7770 | 0.7621 |
+| scLAMBDA | 0.6201 | 0.6670 | 0.9216 | 0.9362 |
+| PerturBench LatentAdditive | 0.5955 | 0.6073 | 0.9296 | 0.9254 |
+| Janossy Pooling | 0.5383 | 0.5258 | 0.8946 | 0.8737 |
+| Set Transformer | 0.5120 | 0.4616 | 0.8794 | 0.8736 |
+| CRADLE-VAE | 0.4972 | 0.4957 | 0.8488 | 0.8804 |
+| Scouter | 0.4888 | 0.4851 | 0.6428 | 0.5998 |
+| scDisInFact | 0.2745 | 0.1798 | 0.7994 | 0.8552 |
+| NAM | 0.1744 | 0.2312 | 0.8663 | 0.8852 |
+| CellCap | -0.0078 | 0.0271 | 0.8334 | 0.8618 |
+| Baseline · Training mean effect | 0.6085 | 0.6177 | 0.4819 | 0.5438 |
+| Baseline · Combination minus partner | 0.1526 | 0.1526 | 0.8619 | 0.8619 |
+| Baseline · Observed few-shot mean | — | 0.3075 | — | 0.8737 |
+
+Both dataset pages list all four ATE metrics for ten methods and the applicable baselines under both budgets. The downloadable table also includes the prior CODEX and GEARS reference runs. [Stat3 results](experiments/GSE90063.md) · [Four-target results](experiments/GSE211862.md) · [Download scores](results/sams_ate_test.tsv) · [Method notes](experiments/README.md)
 
 ## Dataset and method coverage
 
@@ -32,7 +44,7 @@ Pearson measures whether the predicted and observed effects vary together across
 
 The literature catalog covers **83 candidate papers**. **40** contributed eligible scores, **37** on both datasets. **32** completed all 10 target–budget settings, five contributed few-measurement results on both datasets, and three contributed main results on GSE90063 only. There are **351** eligible screening evaluations. Follow-up evaluations revisit these splits and are reported separately.
 
-Compare the ten follow-up methods and baselines by dataset in the [GSE90063 Stat3 results](experiments/GSE90063.md) and [GSE211862 four-target results](experiments/GSE211862.md). The [method notes](experiments/README.md) describe the adaptations. Run `python results/verify_reevaluation.py` from the repository root to recalculate the 100 follow-up records and 20 CODEX and GEARS reference records from the gene-level predictions. The [CODEX training example](examples/stat3/RERUN.md) also provides a separate path for refitting one model.
+Run `python results/score_sams_ate.py` from the repository root to reproduce the primary four-metric ATE tables. Use `python results/verify_reevaluation.py` to verify the original per-target metrics. The [CODEX training example](examples/stat3/RERUN.md) also provides a path for refitting one model.
 
 ## Results from November 30 to December 2, 2026
 
@@ -77,7 +89,7 @@ The first checks the membership and gene panels of all five folds. The second re
 ## How the comparison works
 
 - Each dataset and each target are evaluated separately. Other perturbation conditions are split by cell within condition, stratified by capture where applicable. In the zero budget, **all** A-only cells are excluded from training and validation. The main test uses a fixed subset of these cells. In the few budget, about 10% of the *eligible A-only candidate pool* is added to training. Both budgets share the same validation and main test cells.
-- The observed effect is the mean log-normalized expression of held-out A-only cells minus the mean of matched training controls. Capture-level effects are weighted by the number of held-out A-only cells in each capture. Each target is scored across its 2,000 evaluation genes. Within GSE211862, four-target summaries weight the four targets equally.
+- The observed effect is the mean log-normalized expression of held-out A-only cells minus the mean of matched training controls. Capture-level effects are weighted by the number of held-out A-only cells in each capture. Each target is scored across its 2,000 evaluation genes. The earlier target-average tables give the four GSE211862 targets equal weight. The primary SAMS-VAE comparison pools their paired effects on common genes.
 - An evaluation row describes one method on one target and budget. Models differ in the form of their training data (cell counts, condition means, or priors) and in the supervision they use. Some methods require A-only training cells for a treatment distribution or category. Inspect the method catalog before interpreting a few-budget result as evidence of recovery from combinations.
 - Follow-up methods were selected with earlier scores from these same held-out cells available. These are fixed-split retrospective evaluations. They do not establish performance on a new biological replicate or the monetary savings of a prospective experiment.
 

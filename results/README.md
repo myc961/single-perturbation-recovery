@@ -1,9 +1,18 @@
 # Benchmark results
 
-Each score describes one method, one hidden target and one training budget. Both budgets share the same held-out target cells and the same 2,000-gene panel within each target. `zero` withholds all target-only training cells. `few10` adds the fixed small sample of target-only cells from the training candidate pool. See the [split protocol](../protocol/) for the frozen cell assignments.
+The main comparison follows the four ATE scores in the [SAMS-VAE evaluation code](https://github.com/insitro/sams-vae/blob/10d781c9595b38e434f00b5670c1deb15ffaf632/eval.py#L114-L131). Each row of [sams_ate_test.tsv](sams_ate_test.tsv) covers one dataset, budget and method. In the target-level tables, each row refers to a single target and budget. Both budgets share their held-out cells. `zero` withholds all target-only training cells. `few10` adds a small sample of target-only cells from the training candidate pool. See the [split protocol](../protocol/) for frozen assignments.
+
+### SAMS-VAE test metrics
+
+For each method and budget, the entries of the observed and predicted target-by-gene matrices are paired. `ATE_pearsonr-test` is their Pearson correlation after flattening. `ATE_r2-test` is the coefficient of determination, 1 minus squared error divided by the total centered sum of squares of the observed effects. For `ATE_pearsonr_top20-test` and `ATE_r2_top20-test`, first take the 20 genes with the largest **absolute observed** effect within each target, then flatten their **signed** effects. These test data select a scoring subset shared by all models. The subset measures fidelity on the strongest observed changes; it does not score a model's ability to nominate those genes.
+
+Stat3 supplies one row of 2,000 genes. Each of the four GSE211862 targets has its own training-derived 2,000-gene panel. The dataset-level scores use the 1,949 source genes common to all four panels, with 7,796 entries overall and 80 entries in the Top 20 analysis. Each fold retains its original normalization and matched controls. The earlier four-target averages and per-target RMSEs can be found in [dataset_means.tsv](dataset_means.tsv) and [reevaluation.tsv](reevaluation.tsv).
+
+This benchmark reuses frozen test predictions and the existing natural-log effect scale. Observations come from the held-out single-target cells relative to the training controls. The upstream Perturb-seq option uses log base 2, and the upstream datamodule can estimate empirical effects from all available cells before selecting the conditions present in a split. Separate, target-specific model fits in this benchmark supply the rows of the pooled matrix. A single archived prediction per fit does not provide seed-to-seed uncertainty. The upstream `test/IWELBO` requires cell-level model likelihoods and cannot be recovered from these effect vectors. [Data and normalization](../data/README.md) · [Upstream evaluation procedure](https://github.com/insitro/sams-vae/blob/10d781c9595b38e434f00b5670c1deb15ffaf632/eval.py#L65-L109)
 
 | Table | Records | Contents |
 | --- | ---: | --- |
+| [sams_ate_test.tsv](sams_ate_test.tsv) | 58 | Four ATE test metrics per dataset and budget for the ten follow-up models, two reference models, and applicable follow-up baselines. [Scoring code](score_sams_ate.py) |
 | [screening.tsv](screening.tsv) | 351 | Eligible evaluations from 40 of the 83 catalog entries. |
 | [reevaluation.tsv](reevaluation.tsv) | 120 | 100 follow-up fits from ten methods and 20 previously completed CODEX and GEARS references. The reference predictions also appear in screening. |
 | [baselines.tsv](baselines.tsv) | 55 | Six explicit training-data baselines. The follow-up comparison used 25 of these rows. |

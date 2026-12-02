@@ -3,7 +3,7 @@
 | 实验 | 预测任务 | 结果页 |
 | --- | --- | --- |
 | GSE90063 · Perturb-seq | 从组合敲除条件恢复 Stat3 单独敲除的表达效应 | [Stat3 的两档结果和基线](GSE90063.md) |
-| GSE211862 · Collide-seq | 分别恢复 Ascl1、Hnf1a、Myod1、Pou5f1 单独诱导的表达效应 | [四靶平均结果、基线与逐靶数据](GSE211862.md) |
+| GSE211862 · Collide-seq | 分别恢复 Ascl1、Hnf1a、Myod1、Pou5f1 单独诱导的表达效应 | [四靶合并 ATE、基线与逐靶数据](GSE211862.md) |
 
 每种方法有 5 个靶点 × 2 档训练预算的成绩。两个结果页展示复评表中标记为 `followup_fit` 的 100 条记录，另列同场比较使用的三种显式基线。CODEX 和 GEARS 在原表中另有 20 条历史参考记录，标记为 `reused_reference`。需要按基因复算时，从结果行的 `vector_column` 找到对应向量表的列，与该表的 `observed_effect` 比较。[复评原表](../results/reevaluation.tsv) · [评分字段](../results/README.md) · [逐基因向量索引](../results/vectors/manifest.tsv)
 
